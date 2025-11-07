@@ -23,8 +23,7 @@ Name:  Service Name - Value: {#SERVICE.NAME}
 Both Item prototypes should already have the Application Services tag
 
 ### Configure Trigger Prototypes
-
-You should have 2 Item prototypes in the template already and that's all we'll need for Items.  We will be modifying the existing trigger prototype, and adding a new trigger prototype
+We'll set up two triggers here, with the goal of you never seeing either of them.  The P5 will fire right away and trigger your actions, and the P2 will only fire if the service is still down after {$SERVICE.DELAY}
 ```
 1:
    Severity: P2
@@ -35,7 +34,7 @@ You should have 2 Item prototypes in the template already and that's all we'll n
    Severity: P5
    Name:  Internal - No Action Required - {HOST.NAME} - "{#SERVICE.NAME}" is being restarted by Zabbix
    Expression:  last(/Template Module Windows services by Zabbix agent active/service.info["{#SERVICE.NAME}",state]) <> 0 and last(/Template Module Windows services by Zabbix agent active/service.info["{#SERVICE.NAME}",startup]) < 2
-
+```
 ### Configure scripts
 
 I will show you two methods, a very simple one, and a more advanced one that requires a file download on the host.
