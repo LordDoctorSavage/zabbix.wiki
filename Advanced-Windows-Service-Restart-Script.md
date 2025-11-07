@@ -19,16 +19,18 @@ param(
 [string]$service
 )
 
-# Set variables - Static for now, with the eventual goal of accepting a variable passed from the command line
-
 # Use Get-Service to find the service Status
 
 $query = get-service -Name "$service"
+
+# Stopped service:  Restart the service
 
 if ($query.Status -eq 'Stopped') {
 Restart-Service -Name "$service"
 Write-Output "Starting Stopped Service $service"
 }
+
+# Running service:  Find the PID, kill the process, re-start the service
 
 if ($query.Status -eq 'Running') {
 $id = Get-CimInstance -Class Win32_Service -Filter "Name LIKE '$service'" |
@@ -43,10 +45,14 @@ Restart-Service -Name "$service"
 Write-Output "Killed PID $id and restarted $service"
 }
 
+# Paused service:  Resume the service
+
 if ($query.Status -eq 'Paused') {
 Resume-Service -Name "$service"
 Write-Output "Resuming Paused Service $service"
 }
+
+# Start Pending service:  Find the PID, kill the process, restart the service
 
 if ($query.Status -eq 'Start Pending') {
 $id = Get-CimInstance -Class Win32_Service -Filter "Name LIKE '$service'" |
@@ -60,6 +66,8 @@ Restart-Service -Name "$service"
 
 Write-Output "Killed PID $id and restarted $service"
 }
+
+# Stop Pending service:  Find the PID, kill the process, restart the service
 
 if ($query.Status -eq 'Stop Pending') {
 $id = Get-CimInstance -Class Win32_Service -Filter "Name LIKE '$service'" |
