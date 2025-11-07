@@ -11,6 +11,10 @@ For _Running_, _Start Pending_ and _Stop Pending_ it will find the PID and use t
 
 ### Script
 ```
+##### Advanced Windows Service Restart Script
+##### Written by Brandon E.M. Savage
+##### Version 1.0
+##### 2025-11-06
 param(
 [string]$service
 )
