@@ -21,6 +21,8 @@ This script should run on any Windows device capable of TLS 1.2
 The variables will make it easy to adapt this script to any version of the Zabbix Agent or Zabbix Agent 2
 By default, this script will configure host names dynamically
 
+### Script
+
 ```
 ##### Zabbix Agent 2 Install Script
 ##### Written by Brandon E.M. Savage - brandon at brandonsavage . com
@@ -160,6 +162,8 @@ Restart-Service $serviceName
 
 exit $exitCode
 ```
+
+### TODO
 
 TO DO for future versions:
 
