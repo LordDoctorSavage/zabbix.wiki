@@ -37,7 +37,7 @@ Perameters:
 |URL| https://[link to your ITFlow instance]/api/v1/tickets/create.php|
 |zabbix_severity|{EVENT.NSEVERITY}|
 
-Script:  [link to file whenever I can get it uploaded]<br>
+Script:  [https://github.com/LordDoctorSavage/zabbix/blob/main/zabbix-create-ticket-itflow.js](https://github.com/LordDoctorSavage/zabbix/blob/main/zabbix-create-ticket-itflow.js)
 
 Check "Process tags"<br>
 
@@ -74,7 +74,7 @@ Parameters:
 |resolveURL|(https://[your ITFlow URL]/api/v1/tickets/resolve.php)|
 |ticket_id|{EVENT.TAGS.itflow_ticket_number}|
 
-Script:  [link to file whenever I can get it uploaded]<br>
+Script:  [https://github.com/LordDoctorSavage/zabbix/blob/main/zabbix-resolve-ticket-itflow.js](https://github.com/LordDoctorSavage/zabbix/blob/main/zabbix-resolve-ticket-itflow.js)
 
 Check the Process tags checkbox (unsure if this is required for ticket resolution, but it's a checkbox, go nuts!)<br>
 
